@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Birthday Relay · Give the date you met</title>
+<meta name="description" content="A prototype of a birthday gift for the next cat or dog through the shelter door. Test the permission rule on two cities’ records.">
+<style>/* STYLES */</style>
+</head>
+<body class="bg-[#fffbf3] text-[#202822] font-sans antialiased selection:bg-[#F7CD5C] [&_button:not(:disabled)]:cursor-pointer [&_a]:underline-offset-4 focus-within:[&_:focus-visible]:outline-3 focus-within:[&_:focus-visible]:outline-offset-4 focus-within:[&_:focus-visible]:outline-[#18558f]">
+<header class="max-w-6xl mx-auto px-5 md:px-10 py-5 sm:py-6 flex flex-wrap items-center justify-between gap-3">
+  <a href="#home" class="flex items-center gap-2 text-[19px] font-bold tracking-[-0.05em]"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 40 40" fill="#b44226"><ellipse cx="6" cy="16" rx="4.1" ry="6" transform="rotate(-22 6 16)"/><ellipse cx="15" cy="8" rx="4.2" ry="6.3" transform="rotate(-5 15 8)"/><ellipse cx="26" cy="8" rx="4.2" ry="6.3" transform="rotate(5 26 8)"/><ellipse cx="35" cy="16" rx="4" ry="6" transform="rotate(22 35 16)"/><path d="M7 29Q20 5 33 29C36 42 24 35 20 35S4 42 7 29Z"/></svg>Birthday Relay</a>
+  <div class="flex gap-4 items-center text-sm"><span class="hidden sm:block text-xs text-[#5e6158]">By Zeel Patel</span><a class="border border-[#c8c6b8] rounded-full px-3 py-2 font-semibold hover:bg-[#f3eddf]" href="#study">The evidence ↓</a></div>
+</header>
+<main id="home">
+<section class="max-w-6xl mx-auto px-5 md:px-10 grid lg:grid-cols-[1.05fr_1fr] gap-6 lg:gap-14 pt-4 md:pt-7 pb-12 md:pb-18 items-center">
+  <div>
+    <p class="text-[11px] uppercase font-bold tracking-[0.18em] text-[#9c351d] mb-4">2027 shelter calendar &nbsp; / &nbsp; Demo</p>
+    <h1 class="font-serif text-[clamp(2.8rem,6.2vw,5.1rem)] leading-[.98] tracking-[-.055em]">Give the date<br> <i>you met.</i></h1>
+    <p class="text-base sm:text-lg leading-snug max-w-[27rem] mt-4 mb-6 text-[#474e46]">Celebrate the day your pet came home. Pledge a share of first-day care for cats and dogs arriving at a shelter on that date.</p>
+    <div class="relative overflow-hidden bg-[#f6ce61] aspect-[1.93] rounded-2xl">
+      <svg class="absolute inset-0 h-full w-full" aria-hidden="true" viewBox="0 0 500 260" fill="#202822">
+      <path fill="#f9dd87" d="M223 260A156 156 0 1 1 500 235V260"/>
+      <path fill="#b34227" d="M192 271C202 170 250 175 250 135C234 129 224 85 250 57C285 17 378 33 381 106Q384 147 352 171L375 273Z"/>
+      <path fill="#ffefce" d="M285 45C312 38 338 78 339 100C374 100 389 117 386 135C381 164 344 173 332 172L357 265H263L281 178C244 179 224 147 235 127Q244 107 282 104C267 84 264 59 285 45Z"/>
+      <path d="M246 57Q278 40 280 55C247 65 245 151 215 135C188 121 221 72 246 57ZM337 48C375 55 407 127 383 133C362 139 353 68 337 48Z"/>
+      <ellipse cx="266" cy="95" rx="6" ry="9"/><ellipse cx="341" cy="92" rx="6" ry="9"/>
+      <path d="M289 112Q292 104 317 106Q332 111 307 127Q295 130 289 112Z"/>
+      <path fill="#ed8862" d="M294 141L325 140Q311 192 294 141Z"/>
+      <path stroke="#202822" stroke-width="4" fill="none" stroke-linecap="round" d="M306 125L306 132Q294 149 279 137M306 132Q324 149 335 133"/>
+      <path d="M236 176Q299 194 358 168L363 185Q302 212 231 193Z"/>
+      <circle fill="#F6CE61" cx="307" cy="202" r="13"/>
+      <path fill="#202822" d="M342 266Q341 229 373 204Q354 181 372 155L367 113Q369 105 405 139Q421 134 435 141Q465 113 465 123L461 163Q469 196 446 211L476 269Z"/>
+      <path fill="#faf5e3" d="M420 140Q427 162 438 185Q446 195 426 215L454 264H391Q417 227 401 197Q394 183 411 171Z"/>
+      <path fill="#e78164" d="M412 181L426 181L420 188Z"/>
+      <path d="M390 172Q397 162 404 172M434 172Q440 162 446 172" fill="none" stroke="#fffbf3" stroke-width="3" stroke-linecap="round"/>
+      <path d="M400 186L354 179M401 190L353 196M438 186L478 178M438 190L481 195" stroke="#202822" stroke-width="2" fill="none"/>
+      <path fill="#b34227" d="M417 83C404 68 388 57 399 50Q408 45 416 56Q423 40 434 48Q443 59 417 83Z"/>
+      <path fill="#fffbf3" d="M168 14L171 28L184 31L171 34L168 48L164 34L151 31L164 28ZM159 158L164 178L184 183L164 187L159 208L154 187L135 183L154 178Z"/>
+      </svg>
+      <div class="absolute left-[6%] top-[14%] max-w-[36%]">
+        <p class="uppercase font-bold tracking-[.15em] text-[10px] sm:text-xs">In honor of</p>
+        <p id="dedication" class="font-serif italic tracking-[-.05em] text-[clamp(1.4rem,4.6vw,3.3rem)] leading-none mt-1 truncate">Pip</p>
+        <p id="stamp" class="text-sm sm:text-base font-bold mt-4">18 June</p>
+      </div>
+    </div>
+  </div>
+  <div class="bg-white rounded-2xl border border-[#e1dccf] p-5 sm:p-7 md:p-8 shadow-[0_12px_35px_-16px_rgba(65,47,5,0.15)]">
+    <form id="pledge">
+      <div class="flex items-center justify-between gap-3 mb-5"><h2 class="text-xl font-bold tracking-tight">Make a birthday pledge</h2><span class="bg-[#f4eee2] text-[#615442] text-xs px-2 py-1 rounded">Simulation</span></div>
+      <div class="grid grid-cols-1 sm:grid-cols-[1fr_1.25fr] gap-3">
+        <label class="text-sm font-medium">Pet’s name
+          <input type="text" autocomplete="off" maxlength="22" id="pet" value="Pip" placeholder="Optional" class="w-full text-base rounded-lg border border-[#b4b6ac] bg-[#fffefb] mt-1.5 p-3">
+        </label>
+        <label class="text-sm font-medium">Your date
+          <input required type="date" id="date" min="2027-01-01" max="2027-12-31" value="2027-06-18" class="w-full min-w-0 text-base rounded-lg border border-[#b4b6ac] bg-[#fffefb] mt-1.5 p-3">
+        </label>
+      </div>
+      <div id="forecast" aria-live="polite" class="text-sm mt-4"></div>
+      <div id="week" class="grid grid-cols-7 gap-1 mt-3" aria-label="Nearby dates and suggested shares"></div>
+      <div class="flex justify-between items-center gap-3 py-4">
+        <div><p id="units" class="font-semibold text-base"></p><p class="text-xs text-[#5f6259]">RM 8 each · example rate</p></div>
+        <div class="flex items-center gap-2 rounded-lg border border-[#b4b6ac]"><button type="button" id="minus" class="w-11 h-11 hover:bg-[#f5f2ea] text-xl rounded-lg disabled:opacity-30" aria-label="Remove a share">−</button><output id="amount" class="min-w-4 text-center font-bold"></output><button id="plus" type="button" class="w-11 h-11 rounded-lg text-xl hover:bg-[#f5f2ea] disabled:opacity-30" aria-label="Add a share">+</button></div>
+      </div>
+      <p class="text-sm mb-3 text-[#8e301b]" aria-live="polite" id="warning" hidden></p>
+      <label class="flex items-start gap-3 p-3 rounded-lg bg-[#f5f4ed] cursor-pointer">
+        <input type="checkbox" class="accent-[#1b543d] size-5 mt-0.5 shrink-0" id="extend">
+        <span><span id="window" class="block font-semibold text-sm"></span><span id="permission" class="block text-sm mt-1 text-[#4c554d]"></span></span>
+      </label>
+      <button type="submit" class="mt-4 p-3.5 w-full font-semibold text-center text-white bg-[#194933] rounded-lg hover:bg-[#0e3523] disabled:opacity-50 transition-colors" id="submit"></button>
+      <p class="text-xs leading-relaxed text-[#565d54] mt-3">No money moves. Your inputs stay in this tab. Unmatched shares expire unused. Every arrival on a funded date gets equal credit.</p>
+    </form>
+    <div id="ticket" hidden>
+      <p class="font-bold text-xs uppercase tracking-widest text-[#8f3322]">Sample receipt · No payment taken</p>
+      <h2 tabindex="-1" id="receipt" class="font-serif text-4xl tracking-[-.04em] mt-3"></h2>
+      <p class="mt-3 font-semibold" id="limit"></p>
+      <p id="terms" class="my-2 text-sm text-[#4d574c]"></p>
+      <div class="border-y border-dashed border-[#c5c5b8] my-5 py-4">
+        <h3 class="font-semibold">Try the shelter ledger</h3>
+        <label class="mt-3 flex justify-between gap-2 items-center text-sm">Arrivals on your date <input class="w-20 text-center border rounded p-2 text-base" type="number" id="intake" min="0" max="9999" value="1" step="1"></label>
+        <label id="laterLabel" class="mt-2 flex justify-between gap-2 items-center text-sm">Arrivals the next day <input class="w-20 text-center border rounded p-2 text-base" type="number" id="later" min="0" max="9999" value="5" step="1"></label>
+        <div id="settlement" class="mt-4 text-base font-bold text-[#184b33]" aria-live="polite"></div>
+        <p id="explain" class="text-sm mt-2"></p>
+        <p class="text-xs text-[#566052] mt-2">Example for your pledge alone, with no other arrivals or pledges. A live program would require verified shelter records.</p>
+      </div>
+      <div class="flex gap-2"><button class="py-3 px-4 rounded-lg bg-[#194933] text-white font-semibold" id="save">Save gift card ↓</button><button id="back" class="px-3 py-3 underline text-sm">Edit pledge</button></div>
+    </div>
+  </div>
+</section>
+<section id="study" class="bg-[#193f33] text-[#fffbf3]">
+  <div class="max-w-6xl mx-auto px-5 md:px-10 py-12 sm:py-16">
+    <p class="text-xs uppercase tracking-[.2em] text-[#f8d575] font-semibold">A retrospective test &nbsp; / &nbsp; Simulated gifts</p>
+    <h2 class="font-serif text-[clamp(2.4rem,5vw,4rem)] leading-tight tracking-[-.05em] mt-3">What can six extra days do?</h2>
+    <p class="max-w-[46rem] text-[#dae8de] mt-2">Replay two public shelter archives. Hold the pledge count fixed. Compare changing the calendar with changing the permission donors give.</p>
+    <div class="flex gap-2 mt-6 flex-wrap">
+      <label class="text-xs block">Replay
+        <select id="test" class="text-base max-w-full block rounded-lg text-[#202822] bg-[#fffdf5] px-3 py-2 mt-1">
+          <option value="main">Sonoma · fixed budget</option><option value="sonoma">Sonoma · rolling budget</option><option value="austin">Austin · rolling budget</option>
+        </select>
+      </label>
+      <label class="text-xs block" id="budgetLabel">Pledges per year
+        <select id="budget" class="text-base block rounded-lg text-[#202822] bg-[#fffdf5] px-3 py-2 mt-1"><option value="1800">1,800</option><option selected value="2400">2,400</option><option value="3000">3,000</option></select>
+      </label>
+      <label class="text-xs block">Year
+        <select id="year" class="text-base block rounded-lg text-[#202822] bg-[#fffdf5] px-3 py-2 mt-1"></select>
+      </label>
+    </div>
+    <div class="grid md:grid-cols-[1.65fr_1fr] gap-6 md:gap-12 items-center mt-8">
+      <div id="bars" class="space-y-3"></div>
+      <div aria-live="polite"><p id="difference" class="font-serif text-[#ffdb72] tracking-[-.05em] text-6xl sm:text-7xl"></p><p id="finding" class="mt-2 text-lg"></p><p id="contrast" class="mt-4 text-[#e4f1e8] text-sm"></p></div>
+    </div>
+    <p id="sample" class="my-6 text-sm text-[#e4f1e8]"></p>
+    <details class="py-4 border-t border-white/25">
+      <summary class="cursor-pointer font-semibold">What if only a few adopters return?</summary>
+      <div class="max-w-3xl text-sm text-[#e4f1e8] mt-3 space-y-3">
+        <p>Use 1,685 actual Sonoma adoption anniversaries in the following calendar year, 2023–25. Assume each person who returns requests three shares. Run 100 simulations per return rate. The last column tests a hard limit at the weekday target with the same seven-day permission.</p>
+        <table class="w-full text-right tabular-nums text-xs sm:text-sm"><thead><tr><th class="text-left">Return rate</th><th>Requested</th><th>One day</th><th>Week</th><th>Week<br>with cap</th></tr></thead><tbody id="anniversary"></tbody></table>
+        <p>A hard cap at the model target would have turned away viable gifts. That’s why the calendar makes suggestions and lets a donor choose up to nine shares, even on a quiet date. These numbers test possible behavior. We have no measured return rate.</p>
+      </div>
+    </details>
+    <details class="py-4 border-t border-white/25">
+      <summary class="cursor-pointer font-semibold">Can anyone match more with the same permissions?</summary>
+      <p id="cert" class="text-sm text-[#e4f1e8] mt-3 max-w-3xl"></p>
+      <button id="download" class="underline underline-offset-4 mt-3 font-semibold text-sm">Save proof for Sonoma, 2,400 annual pledges ↓</button>
+    </details>
+    <details class="py-4 border-t border-white/25" id="limits">
+      <summary class="cursor-pointer font-semibold">How many shares really have to move?</summary>
+      <div id="cost-test" class="my-5 p-5 sm:p-7 rounded-xl bg-[#fffaf1] text-[#213b2d] grid md:grid-cols-2 gap-6 items-start">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-[#8a3915]">Perfect hindsight · Sonoma 2023–25</p>
+          <h3 class="font-serif text-3xl leading-tight mt-2">The last match takes 27 more permissions.</h3>
+          <p class="text-sm mt-3 leading-relaxed">Imagine you could see every future arrival. How many of the 7,200 shares could you place if only some may move to a later date?</p>
+          <label for="permits" class="mt-5 text-sm font-bold flex justify-between gap-3">Shares allowed to move <output for="permits" id="extension-count" class="tabular-nums"></output></label>
+          <input class="w-full h-8 accent-[#195139] cursor-pointer" type="range" min="0" max="2748" step="1" id="permits" value="1543">
+          <div class="flex gap-2 flex-wrap text-sm">
+            <button id="keep-date" class="bg-[#ece9dd] rounded px-3 py-2">Keep same-day total</button>
+            <button id="one-short" class="bg-[#ece9dd] rounded px-3 py-2">One match short</button>
+            <button id="every-match" class="bg-[#195139] text-white rounded px-3 py-2">Reach the limit</button>
+          </div>
+        </div>
+        <div aria-live="polite" class="text-sm leading-relaxed">
+          <p>Best possible matches</p>
+          <p class="font-serif text-5xl mt-1 tabular-nums" id="best"></p>
+          <div aria-hidden="true" class="mt-4 flex rounded-full h-3 bg-[#e8e6da] overflow-hidden"><div class="bg-[#1c5d47]" id="early-bar"></div><div class="bg-[#bf4d23]" id="late-bar"></div></div>
+          <div class="mt-3 flex flex-wrap gap-x-5 gap-y-1"><strong id="early" class="text-[#1c5d47]"></strong><strong class="text-[#923814]" id="deferred"></strong></div>
+          <p id="frontier-cost" class="mt-4 font-medium"></p>
+          <p class="mt-3 text-[#536052]">The shelter can use a flexible share on a later date even if an animal arrives today. One change can set off a chain of moves. No share moves more than six days.</p>
+        </div>
+      </div>
+      <section id="chain" class="my-6 border border-[#c4decf]/40 rounded-xl p-5 sm:p-7">
+        <p class="text-xs tracking-widest uppercase text-[#f7d170] font-bold">One possible assignment · Sonoma 2023</p>
+        <h3 class="mt-2 font-serif text-3xl">From February to July, six days at a time</h3>
+        <p class="mt-3 text-sm max-w-3xl leading-6">Compare the two best schedules one match apart. The first has an unused share on 26 February. The second fits one more on 14 July, 138 days later. Follow 28 individual shares to see how.</p>
+        <div role="group" aria-label="Select one of 28 changes" id="route" class="grid grid-cols-7 md:grid-cols-14 gap-1.5 my-5"></div>
+        <div class="flex flex-wrap justify-between gap-4 items-center">
+          <div role="status"><strong id="leg" class="text-[#ffdc88]"></strong><p id="switch" class="mt-2 text-sm max-w-xl leading-6"></p></div>
+          <div class="flex gap-3">
+            <button type="button" class="rounded px-4 py-3 bg-white/15 text-white disabled:opacity-45" id="prev-move">Back</button>
+            <button type="button" class="rounded px-4 py-3 bg-[#f7d170] text-[#203c2e] disabled:opacity-45" id="next-move">Next share →</button>
+          </div>
+        </div>
+        <p class="text-xs text-[#dbeadf] mt-5 leading-5">One share already had permission to move, so 27 additional permissions suffice. This is a comparison of hypothetical schedules. A settled gift can never be reassigned.</p>
+      </section>
+      <p id="quarter-check" class="text-sm leading-relaxed max-w-3xl"></p>
+      <p class="mt-3 text-sm leading-relaxed max-w-3xl text-[#dbeadf]">The units are individual shares. One household may hold several. Each year stays separate. The slider assigns permission optimally across dates and years after seeing admissions. The forecast uses earlier years. Neither model predicts who will consent.</p>
+      <button id="save-cost" class="mt-4 underline underline-offset-4 text-sm font-semibold">Save cost curves and forecast tests ↓</button>
+    </details>
+    <details class="py-4 border-y border-white/25">
+      <summary class="cursor-pointer font-semibold">Assumptions, data and limits</summary>
+      <div class="text-[#e4f1e8] max-w-3xl mt-3 text-sm leading-relaxed space-y-3">
+        <p>One share funds at most one intake equivalent. Credit is pooled across every cat and dog on that arrival day. The next share to expire is used first. Permission ends at the donor’s last date or the end of the campaign, whichever comes first. Full pooling ignores date restrictions within each year.</p>
+        <p>Each forecast looks back three complete years. It combines the same weekday in the same and neighboring months with a quarter weight on the overall distribution. Each additional target share goes to the date with the highest estimated chance of using it. The 2027 calendar uses 2023–25. The fixed budget reflects known annual totals. Rolling budgets use only the mean of the previous three years.</p>
+        <p>Every slot is assumed pledged. A seven-day window assumes universal consent. Real sign-ups and receipts may be far lower. These results describe how pledges could be allocated, with no evidence of increased donations, welfare improvements or transfer to another shelter. Direct unrestricted giving avoids date constraints altogether.</p>
+        <p>Sources include <a class="underline" href="https://data.sonomacounty.ca.gov/d/924a-vesw">Sonoma County Department of Health Services</a> (admissions) and <a class="underline" href="https://data.austintexas.gov/d/wter-evkm">City of Austin</a> (distinct animal IDs per date), aggregated 26 December 2026. Missing dates count as zero recorded arrivals. The two jurisdictions use different intake rules.</p>
+      </div>
+    </details>
+    <footer class="mt-7 text-xs text-[#dbeadf] flex justify-between gap-2"><span>Birthday Relay · Zeel Patel</span><a href="#home" class="underline">Try a pledge ↑</a></footer>
+  </div>
+</section>
+</main>
+<script>/* CODE */</script>
+</body>
+</html>

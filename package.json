@@ -1,0 +1,19 @@
+{
+  "name": "birthday-relay",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Date-limited pledge model and demo by Zeel Patel",
+  "type": "module",
+  "scripts": {
+    "build": "python3 -B analysis.py && python3 -B certify.py && python3 -B notebook.py && tsc --noEmit && node build.mjs",
+    "test": "node verify.mjs"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5",
+    "axe-core": "4.14.1",
+    "typescript": "7.1.2",
+    "playwright": "1.66.1",
+    "esbuild": "0.28.2"
+  }
+}
