@@ -1,7 +1,7 @@
 # Birthday Relay
 **Zeel Patel** · Give the date you met. A birthday gift for the next cat or dog through a shelter’s door.
 
-[Live demo](https://kapersky1337.github.io/birthday-relay/) · [Kaggle notebook](https://www.kaggle.com/code/zeelpatel15/birthday-relay-the-cost-of-one-more-match) · [Writeup](writeup.md)
+[Live demo](https://kapersky1337.github.io/birthday-relay/) · [Demo video](https://youtu.be/mj4WcNa1o5c) · [Kaggle notebook](https://www.kaggle.com/code/zeelpatel15/birthday-relay-the-cost-of-one-more-match) · [Writeup](writeup.md)
 
 On the anniversary of taking a pet home, a donor pays for shares of first-day care for the animals that arrive at a shelter on that date. Before paying they answer two questions. May a share also be used during the next six days? And if no animal arrives for a share, should it go to general care or come back?
 

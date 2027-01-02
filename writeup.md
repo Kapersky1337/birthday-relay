@@ -7,7 +7,7 @@ Birthday Relay asks two questions before it takes the money. May a share also be
 
 ## What you can test
 
-The [live page](https://kapersky1337.github.io/birthday-relay/) runs in test mode. No real money moves.
+The [live page](https://kapersky1337.github.io/birthday-relay/) runs in test mode. No real money moves. [Watch the demo video](https://youtu.be/mj4WcNa1o5c) (1:49).
 
 1. Open Milo’s gift link in the sample reminder, or fill the form with any date left in 2027.
 2. Pay at the test checkout. Decline first if you like, then approve.
