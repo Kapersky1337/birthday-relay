@@ -414,6 +414,80 @@ def permission_test():
     return out
 
 
+def small_shelter(keep=0.07, seed=2027, seeds=100):
+    """Thin Sonoma to one arrival every two days and repeat the rolling test for a lone three-share gift."""
+    def brier(forecast, seen):
+        return sum((q-a)**2 for q, a in zip(forecast, seen))/len(seen)
+    def run(seed):
+        rng = random.Random(seed)
+        thin = {y: [sum(rng.random() < keep for _ in range(n)) for n in v] for y, v in series.items()}
+        rows = []
+        for year in (2023, 2024, 2025):
+            actual = thin[year]
+            n = len(actual)
+            prior = [c for p in range(year-3, year) for c in thin[p]]
+            base = sum(c > 0 for c in prior)/len(prior)
+            recent = sum(c > 0 for c in prior[-180:])/180
+            day = [p[0] if p else 0.0 for p in curves(year, range(year-3, year), "weekday", thin)]
+            span = [min(7, n-i) for i in range(n)]
+            week = [1-math.prod(1-q for q in day[i:i+7]) for i in range(n)]
+            seen_day = [int(a > 0) for a in actual]
+            seen_week = [int(sum(actual[i:i+7]) > 0) for i in range(n)]
+            rows.append(dict(
+                year=year, per_day=round(sum(actual)/n, 3),
+                day_forecast=round(sum(day)/n, 3), day_seen=round(sum(seen_day)/n, 3),
+                week_forecast=round(sum(week)/n, 3), week_seen=round(sum(seen_week)/n, 3),
+                brier=round(brier(day, seen_day), 4),
+                brier_base=round(brier([base]*n, seen_day), 4),
+                brier_recent=round(brier([recent]*n, seen_day), 4),
+                week_brier=round(brier(week, seen_week), 4),
+                week_brier_base=round(brier([1-(1-base)**k for k in span], seen_week), 4),
+                week_brier_recent=round(brier([1-(1-recent)**k for k in span], seen_week), 4),
+                used_day=round(sum(min(3, a) for a in actual)/(3*n), 3),
+                used_week=round(sum(min(3, sum(actual[i:i+7])) for i in range(n))/(3*n), 3)))
+        return rows
+    rows = run(seed)
+    for row in rows:
+        print(row)
+    spread = [run(k) for k in range(seeds)]
+    mean = lambda key: [sum(r[key] for r in rows)/len(rows) for rows in spread]
+    wins = lambda key, other: sum(r[key] < r[other] for rows in spread for r in rows)
+    ranges = {key: (round(min(mean(key)), 3), round(max(mean(key)), 3)) for key in ("used_day", "used_week", "day_forecast", "day_seen")}
+    cells = 3*seeds
+    summary = dict(seeds=seeds, ranges=ranges,
+                   day_beats_base=wins("brier", "brier_base"), day_beats_recent=wins("brier", "brier_recent"),
+                   week_beats_base=wins("week_brier", "week_brier_base"), week_beats_recent=wins("week_brier", "week_brier_recent"),
+                   cells=cells)
+    print(f"{seeds} other thinnings, three test years each ({cells} tests):")
+    for key, (low, high) in ranges.items():
+        print(f"  {key}: {low} to {high}")
+    print(f"  daily forecast beats the base rate in {summary['day_beats_base']} and the last-180-days rate in {summary['day_beats_recent']}")
+    print(f"  weekly odds beat the base rate in {summary['week_beats_base']} and the last-180-days rate in {summary['week_beats_recent']}")
+    return dict(rows=rows, summary=summary)
+
+def costs(price=800, usd=4.18):
+    """The page's cost table (src/cost.ts), in whole sen, for 1,000 invited adopters in one month. Then a year at two sizes."""
+    half = lambda x: int(x+0.5)
+    cases = [("Low", 5, 3, 0.3, 0.6, 170, 50, half(5*usd*100)), ("Middle", 20, 3, 0.2, 0.2, 130, 50, 0), ("High", 50, 5, 0.1, 0.1, 130, 50, 0)]
+    table = []
+    for name, gifts, shares, refund, unmatched, bp, fixed, hosting in cases:
+        amount = shares*price
+        fee = half(amount*bp/10000)+fixed
+        gross, fees = gifts*amount, gifts*fee
+        refunds = half(gifts*refund*shares*unmatched*(price-fee/shares))
+        email = half((1000+2*gifts)/1000*0.10*usd*100)
+        table.append(dict(name=name, gifts=gifts, gross=gross, fees=fees, refunds=refunds, email=email, hosting=hosting,
+                          net=gross-fees-refunds-email-hosting))
+    for row in table:
+        print(row)
+    assert [row["net"] for row in table] == [7335, 44482, 192905]
+    # Every adopter has one anniversary a year, so a year of invitations equals the number of past adopters.
+    year = {}
+    for adopters, who in [(187, "one year of homes found at SPCA Selangor (2024)"), (89000, "all adoptions PetFinder.my reports")]:
+        year[adopters] = [round((adopters/1000*(row["net"]+row["hosting"])-12*row["hosting"])/100) for row in table]
+        print(f"{adopters:>6} adopters invited once, {who}: RM {year[adopters]} a year (low, middle, high)")
+    return dict(table=table, year=year)
+
 if __name__ == "__main__":
     verify()
     results = study()

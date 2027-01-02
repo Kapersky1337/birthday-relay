@@ -1,58 +1,85 @@
 # Birthday Relay
 ### Give the date you met · Zeel Patel
 
-Milo came home on 14 March. His family would like to celebrate by helping animals arriving on the same date next year. They pledge three shares. Just one animal arrives.
+Milo came home on 15 March. Each year his family can mark the day by paying for first-day care for the cats and dogs who arrive at a shelter on that date. They give three shares. One animal arrives.
 
-What happens to the other two?
+Birthday Relay asks two questions before it takes the money. May a share also be used during the next six days? And if no animal arrives for a share, should it go to the shelter’s general care or come back to you? The donor sees the exact last date. A share never crosses it.
 
-Birthday Relay asks one optional question. Can a share also be used during the next six days? A donor who declines gets the original date. A donor who agrees sees the exact last date before confirming. A share can never cross that boundary. Anything unused expires at no cost.
+## What you can test
 
-## Try it
+The [live page](https://kapersky1337.github.io/birthday-relay/) runs in test mode. No real money moves.
 
-Enter a pet’s name, pick a day in 2027 and choose up to nine shares. Nearby dates show suggestions learned from a shelter’s intake history. Each share is RM 8 in this example. It contributes to first-day care without implying that RM 8 covers the cost. The browser makes a commemorative card locally. No personal information leaves the tab.
+1. Open Milo’s gift link in the sample reminder, or fill the form with any date left in 2027.
+2. Pay at the test checkout. Decline first if you like, then approve.
+3. Read the receipt, then scroll to the shelter’s desk. Move the demo clock past the date, type the arrivals, and watch the gift settle and the payout change.
+4. Press “Run the six abuse tests”.
+5. Open “Use your own shelter’s records”. Load the small rescue or paste daily counts. The calendar and odds are rebuilt in your tab.
 
-On the sample receipt, try one arrival on the anniversary and five the next day. With a one-day gift of three shares, RM 8 matches. Extend permission and RM 24 matches. The five on the second day share two credits equally. The shelter receives a pooled grant. No payment depends on an animal’s looks or a popularity vote.
+## Who pays, and how the money moves
 
-All payments, shelter connections, pledges and reminders are simulated. The two historical archives are real.
+Past adopters pay. The contest brief counts 89,000 adoptions through PetFinder.my, and every one has an anniversary each year. The reason to give is a date the family already celebrates. They keep a gift card with the pet’s name on it.
 
-## A calendar that can admit when it is wrong
+A shelter or adoption site that holds opted-in adopter contacts sends a reminder. It carries a signed link that pays for one gift. The donor pays at once through the shelter’s payment processor, which settles to the shelter’s own verified account. The processor reports the payment to a ledger in a signed message. After each date, staff enter that day’s arrivals from their intake log. Shares are matched earliest expiry first, and every arrival on a date gets equal credit. Unmatched shares follow the donor’s choice. The page never holds money.
 
-For each day, the forecast uses the prior three complete years. It combines the same weekday in the target and adjacent months with a 25% weight on the full intake distribution. Each additional suggested share goes to the date most likely to use it. The fifth share, for instance, needs at least five admissions. That rule maximizes expected one-day matches under the fitted distribution. We test multi-day performance separately.
+Money is taken at checkout, not after a match, so a gift is never lost to a quiet day.
 
-At settlement, the available share expiring soonest goes first. A small downloadable proof checks the maximum possible matches under those permissions. A reader can inspect the dates, count the admissions there and add every share allowed to touch any other date. That gives an upper bound. The allocator reaches it. The notebook also checks 1,029 small examples against exhaustive assignment.
+A share is RM 8 here, a sample price the shelter sets. The minimum gift is three shares, because a single RM 8 payment would lose 7.5% to bank fees.
 
-## What changed across two archives
+## Safeguards
 
-First, assume a fully pledged calendar of 2,400 shares a year, a budget informed by known annual totals. In 2023–25, [Sonoma County](https://data.sonomacounty.ca.gov/d/924a-vesw) recorded 7,279 cat and dog admissions. Here is the result for 7,200 hypothetical shares.
+Each of these is built, runs in the demo and is covered by tests.
 
-| Calendar | Original date | With six extra days |
-| --- | ---: | ---: |
-| Evenly spaced | 5,185 | 6,805 |
-| Month only | 5,201 | 6,943 |
-| Weekday and season | 5,411 | 6,954 |
+- **Signed callbacks.** A gift is marked paid only by an HMAC-signed message. A forged one is refused. A repeated one is counted once. A payment for an expired or already paid order is refused and logged for refund.
+- **One-use links.** Reminder links are signed and pay for one gift.
+- **Human check.** A hidden field, a minimum time on the form, and a real key or pointer press. Live, this would be Cloudflare Turnstile, which is free.
+- **Limits.** One browser may have three unpaid gifts in ten minutes. The same pet and date twice needs a confirmation.
+- **Review flags.** A burst of gifts without links, or far more shares on one date than the calendar suggests, is flagged. The ledger leaves a flagged gift out of the amount it reports as ready until staff release it or send it back. A flag is a note for staff. It does not lock money at the bank.
+- **Verified payee, locked counts.** Gifts pause if the shelter is not verified. A day cannot be confirmed before it ends, and a confirmed count cannot be edited.
 
-The forecast mattered most when the date was fixed. With the same weekday targets, universal consent found 1,543 more matches. Randomly extending only half the shares averaged 6,577 total matches across 100 trials per year. Unrestricted annual giving would accommodate up to 7,114.
+In the demo these run in the browser, so judges need no account. A visitor who clears their browser storage gets a fresh allowance. Live, the checks belong on a server. `server.mjs` runs the same ledger module behind HTTP as a tested sketch. It is not a deployment.
 
-Next, let the previous three years determine the budget. In [Austin](https://data.austintexas.gov/d/wter-evkm), the same model gave 46,843 original-date matches and 51,595 weekly matches across 2020–24. An even calendar with the same extension **beat the model by 19**. That is a reason to offer simpler calendars where the data warrant them.
+## The model, with its misses
 
-A sold-out calendar is optimistic. So we also used the next anniversaries of 1,685 actual Sonoma adoption records. If 10% returned at random and each requested three shares, the average across 100 runs was 396 same-day matches versus 501 with permission. A hard limit at the forecast would have reduced the latter to 464. The final product uses suggestions and lets people give above them.
+For each date the forecast gives the distribution of arrivals. It uses the prior three years: the same weekday in the same and neighbouring months, with a quarter weight on all days. It suggests how many shares a date can use, and it tells the donor the chance that an animal arrives on the day and within the week.
 
-These are allocation tests. We have no evidence yet about real donor conversion, animal outcomes or performance at a Malaysian shelter. Missing record dates count as zero. Intake units can repeat across dates. The notebook includes year-level errors, partial 2026 data, other budgets and the pandemic downturn.
+It moves little money. With the default choice, unmatched shares go to general care, so the shelter receives the same amount either way. Matching changes the payout only for donors who ask for unmatched shares back.
 
-## A six-day rule with a 138-day consequence
+Validation is in the notebook. Each test year is forecast only from the three years before it.
 
-An unused pledge on 26 February fits a 4 March arrival. That frees a 4 March pledge to match on 10 March. Continue the chain and one more arrival fits on 14 July. The 2023 replay lets you inspect all 28 changes. No pledge moves more than six days. One share was already flexible. The last match costs 27 more permissions.
+- **Error.** At Sonoma County the average miss was about 3.3, 3.2 and 3.4 arrivals a day in 2023 to 2025, against 3.7, 3.6 and 3.7 for a flat average.
+- **Matching.** Replay 7,200 simulated shares on 7,279 real arrivals, a budget picked with the yearly totals in view. The weekday calendar matched 5,411 on the original date and 6,954 with six more days. Permission added 1,543.
+- **Where it loses.** A plain month average reached 6,943 and was ahead in three of the four test periods. With budgets set only from past years it won again, 5,798 to 5,795, and an even calendar beat the forecast in Austin by 19. So the calendar only suggests, and donors may give above it.
+- **Few donors.** If 10% of 1,685 real Sonoma adoption dates came back with three shares each, 396 shares matched in one day and 501 with permission.
+- **A small rescue.** Thin Sonoma to one arrival every two days, about SPCA Selangor’s size, 100 times over. On the day the weekday model beat the base rate in 270 of 300 tests, though it ran low while intake rose. For the week it lost to a plain last-180-days rate in 214 of 300, so the page uses that plain rate for the weekly odds at a quiet shelter. A lone one-day gift matched 14% to 17% of its shares, and 73% to 85% with six more days. Below one arrival a day the seven-day window is ticked by default.
 
-This compares two possible schedules made with hindsight. No settled payment ever moves. For 2023–25, preserving all 5,411 same-day matches caps the total at 6,606. To reach 6,954 requires at least 2,748 flexible shares, even if we know every arrival in advance. The notebook proves the minimum by checking attainable schedules against cost bounds. The product tells donors that flexibility can mean matching later even if animals arrive on their date.
+The browser forecast reproduces the notebook’s 365-day calendar exactly.
 
-Could a forecast help when permission is scarce? Assume exactly one quarter of the slots, rounded down each year, can move. Choose the shares with the smallest forecast chance of matching on their own dates. In Sonoma, 6,223 match, against a random-selection average of 6,146. In Austin the counts are 50,671 and 50,303, but random selection wins in two of five years. This tests the value of forecasting in a simulation. Everyone sees the same optional choice.
+## Cost against funds
 
-## Who pays and how the money moves
+The page is static. The forecast is a table computed in the tab, so inference costs nothing. One month, 1,000 adopters invited:
 
-A shelter could include an anniversary link in an existing opt-in reminder. A gift creates a conditional pledge. Once the window closes, the shelter reconciles verified admissions and sends a hosted payment link for the matched amount only. The processor settles directly with the shelter. Any failed or abandoned payments remain unpaid in the accounts. No one stores card details here.
+| | Low | Middle | High |
+| --- | ---: | ---: | ---: |
+| Gifts (assumed) | 5 | 20 | 50 |
+| Paid in | RM 120 | RM 480 | RM 2,000 |
+| Bank fees | RM 4.55 | RM 16.20 | RM 51.00 |
+| Sent back to donors (assumed) | RM 20.78 | RM 18.55 | RM 19.49 |
+| Emails | RM 0.42 | RM 0.43 | RM 0.46 |
+| Hosting and ledger | RM 20.90 | RM 0 | RM 0 |
+| **Left for the shelter** | **RM 73.35** | **RM 444.82** | **RM 1,929.05** |
 
-For a pilot, require verified shelters, one-use links, request limits and duplicate checks on admission IDs. Keep a dated consent record, reject changes after settlement and flag late edits or abnormal volume for review. Publish totals only. A dispute pauses payment. Never imply that a pending pledge is cash.
+Fees are [Stripe Malaysia’s standard rates from 1 February 2027](https://support.stripe.com/questions/lower-standard-payment-fees-in-malaysia-from-1-february-2027): 1.3% + RM 0.50 by bank transfer, and 1.7% + RM 0.50 by card in the Low case. Until that date [the fee is 3% + RM 1.00](https://stripe.com/en-my/pricing), or RM 1.72 on a RM 24 gift. Email is [Amazon SES](https://aws.amazon.com/ses/pricing/) at US$0.10 per 1,000. [Static hosting is free](https://developers.cloudflare.com/pages/functions/pricing/), and the ledger fits [Cloudflare’s free 100,000 requests a day](https://developers.cloudflare.com/workers/platform/pricing/). The Low case still pays for the US$5 plan. US$1 is RM 4.18.
 
-For 1,000 visitors a month, this single static page would serve roughly 85 MB uncompressed. On [Cloudflare Pages](https://developers.cloudflare.com/pages/functions/pricing/) the static requests cost RM 0. Inference costs RM 0. If 20 households pledge three shares each and 80% match, that is RM 384 before collection. Collect 85% and allow an illustrative 4% for processing and RM 30 monthly for messaging and administration. About RM 283 remains before staff time. These are assumptions. With zero participation the pilot loses its operating costs.
+The assumptions have no evidence behind them yet: take-up of 0.5%, 2% and 5%, gifts of RM 24 or RM 40, and how many donors ask for money back. Staff time to enter one count a day is not priced.
 
-The first live test should compare the anniversary offer against an unrestricted donation link. Measure net settled funds per invited household, failed collections, opt-outs and staff minutes. Keep the simpler option if this one cannot earn its place.
+**What that means in a year.** Every adopter has one anniversary a year, so 1,000 invitations a month needs 12,000 past adopters. One year of homes found at SPCA Selangor, [187 in 2024](https://www.spca.org.my/wp-content/uploads/2025/04/SPCA_AR2024c.pdf), would bring about RM 83 a year in the middle case. That is not worth a small shelter’s time on its own. All 89,000 adoptions, invited once a year, would bring about RM 8,100, RM 39,600 or RM 171,700. This is a feature for a platform that holds many adopters.
+
+## What is simulated, and the limits
+
+Simulated: the bank, the shelter’s verified account, the reminder email and the arrival counts. Real: the ledger, the signatures, the matching, the payout arithmetic, the forecast, and two public archives from [Sonoma County](https://data.sonomacounty.ca.gov/d/924a-vesw) and [Austin](https://data.austintexas.gov/d/wter-evkm).
+
+Neither archive is Malaysian, and no donor has used this. Money can be sent back only when the last date is within 50 days, because [bank-transfer refunds close at 60](https://docs.stripe.com/payments/fpx/accept-a-payment) and [the fee is not returned](https://support.stripe.com/questions/understanding-fees-for-refunded-payments). Staff who confirm arrivals more than ten days late would miss that limit. A rescuer with no daily intake log can take gifts but gets no calendar.
+
+The first live test should put this page against a plain donate link and measure net funds per invited adopter. Keep the simpler one if this cannot earn its place.
+
+AI assisted with modelling, code and drafting.

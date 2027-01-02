@@ -1,12 +1,14 @@
 {
   "name": "birthday-relay",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Date-limited pledge model and demo by Zeel Patel",
+  "description": "Adoption-anniversary gifts for shelters: test-mode ledger, forecast and demo by Zeel Patel",
   "type": "module",
   "scripts": {
     "build": "python3 -B analysis.py && python3 -B certify.py && python3 -B notebook.py && tsc --noEmit && node build.mjs",
-    "test": "node verify.mjs"
+    "page": "tsc --noEmit && node build.mjs",
+    "test": "node --test ledger.test.mjs && node verify.mjs",
+    "ledger": "node server.mjs"
   },
   "devDependencies": {
     "@tailwindcss/cli": "4.3.5",

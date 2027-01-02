@@ -37,6 +37,8 @@ markdown("""# Birthday Relay
 
 An adoption anniversary occupies one date. Shelter intakes do not. Could asking for six more days of permission place otherwise idle pledges?
 
+Sections 2 to 6 test the forecast and the permission on two public archives. Section 7 repeats the test at a rescue with one arrival every two days. Section 8 sets running cost against funds. The appendices hold an earlier exploratory analysis and the export the page is built from.
+
 **Run all** with Python 3.10+ and no network or third-party dependencies. Embedded data are daily aggregate counts. The last cell writes the exact `model.json` object used to build the calendar and replay tool. All gifts are hypothetical. These results do not measure donations or animal outcomes.
 
 ## 1 · Data
@@ -84,7 +86,7 @@ for p in evidence:
                 if any(d not in marked for d in range(i,min(i+7,len(p["plan"])))))
     assert arrivals+other == sum(p["matched"]) == p["bound"]
     print(p["year"], "marked arrivals",arrivals,"other allowed shares",other,"maximum",p["bound"])""")
-markdown("""The Sonoma weekday model matched 5,411 of 7,200 shares on the original dates and 6,954 with full weekly consent. A simple even calendar with the same permission matched 6,805 and month-only matched 6,943. Compared with the weekday model, replacing the calendar algorithm with an even one costs 149 weekly matches. Removing six days of permission costs 1,543. The budget sensitivity and the 2026 row show cases where calendar sophistication buys little or loses.
+markdown("""The Sonoma weekday model matched 5,411 of 7,200 shares on the original dates and 6,954 with full weekly consent. A simple even calendar with the same permission matched 6,805 and month-only matched 6,943. Year by year the month average was ahead in three of the four test periods, 2023, 2025 and January to November 2026. The weekday model's lead of 11 comes from 2024 alone. Compared with the weekday model, replacing the calendar algorithm with an even one costs 149 weekly matches. Removing six days of permission costs 1,543. The budget sensitivity and the 2026 row show cases where calendar sophistication buys little or loses.
 
 ## 5 · Change sites, change the budget rule
 
@@ -100,7 +102,29 @@ For each 2022–24 Sonoma adoption record, use the exact day and month next year
 code('observed = anniversaries(evidence)')
 markdown("""At 10% participation, the unrestricted-by-target version matched 500.90 shares on average with weekly consent, versus 463.78 with hard target caps and 396.11 without an extension. This is why the product uses targets as prompts. No assumed return rate is a measured response. Real adoption reminders and unrestricted giving require controlled comparisons before rollout.
 
-## 7 · What does one more match cost in consent?
+## 7 · A rescue with one arrival every two days
+
+Both archives are busy shelters. Many rescuers and small shelters see far fewer animals. SPCA Selangor's 2024 annual review reports 191 animals brought in, about one every two days. Keep each Sonoma arrival with probability 0.07, with a fixed seed, to make a shelter of that size. Forecast 2023, 2024 and 2025 from the three thinned years before each. Then place one three-share gift on every date in turn, alone.
+
+`day_forecast` and `day_seen` are the forecast and observed chance that at least one animal arrives on the date. `week_*` is the same for the date plus six days, treating days as independent. Each Brier score is set against two plain rules: `*_base`, the share of days with an arrival in the prior three years, and `*_recent`, the same share over the last 180 days only. `used_day` and `used_week` are the share of the gift matched to an arrival. The run is then repeated for 100 other random thinnings.
+
+Limits: the thinning is synthetic. It keeps Sonoma's seasons, which a real small rescue may not share. It also breaks up litters, so real weeks may be emptier than these.
+""")
+code('small = small_shelter()')
+markdown("""At this size the weekday model keeps a little skill on the day. It beat the base rate in 270 of the 300 tests and the last-180-days rate in 225. It also ran low in each year shown, 0.24 to 0.32 against 0.34 to 0.39 seen, because intake was rising and the model looks back three years. For the week it has no skill. The weekly odds built from it beat the base rate in 156 of 300 tests, a coin flip, and lost to the last-180-days rate in 214. So the page keeps the weekday model for the odds on the day, and at a shelter with under one arrival a day it takes the odds within the week from the plain recent rate.
+
+What matters more to a donor's money is the window. A lone one-day gift used 14% to 17% of its shares across the 100 thinnings. With six more days it used 73% to 85%. The page therefore ticks the seven-day window by default below one arrival a day and shows both odds.
+
+## 8 · What it costs to run, against what it might raise
+
+There is no model to run at request time. The forecast is a table built in the visitor's browser. The costs are the bank's fee, email and hosting. Prices are published ones: Stripe Malaysia's standard rates from 1 February 2027, Amazon SES and Cloudflare, with US$1 at RM 4.18. Take-up, gift size and how many donors ask for money back are assumptions with no evidence behind them yet, so they are shown as three cases. Amounts are in sen, for 1,000 adopters invited in one month. The page computes the same table in `src/cost.ts`, and a test pins both to the same totals.
+""")
+code('money = costs()')
+markdown("""Per 1,000 invitations the shelter keeps about RM 73, RM 445 or RM 1,929. But every adopter has one anniversary a year, so a year of invitations equals the number of past adopters. One year of homes found at SPCA Selangor, 187 in 2024, would bring about RM 83 a year in the middle case, and would lose money if it paid for hosting. All 89,000 adoptions that PetFinder.my reports, invited once a year, would bring about RM 8,100, RM 39,600 or RM 171,700 a year. This is a feature for a platform that holds many adopters. It is not worth a small shelter's time on its own.
+
+The forecast also moves little money. With the default choice, unmatched shares go to the shelter's general care, so the shelter receives the same amount whether or not a share matches. Matching changes the payout only for donors who ask for unmatched shares back.
+
+## Appendix A · What does one more match cost in consent?
 
 This exploratory analysis follows the two main tests. Treat each pledged share as a separate unit. In hindsight, a same-day assignment costs zero permissions and any of the next six days costs one. Each date has a supply of pledges and a separate capacity equal to its intake count. Start with all possible same-day matches. A path in the residual network can shift one or more earlier assignments, freeing one unit of cost when it undoes a later match. Successive shortest augmenting paths give the minimum cost at each total. No match crosses a year boundary.
 
@@ -120,7 +144,7 @@ markdown("""Even perfect knowledge of the year's arrivals cannot reach all 6,954
 
 The 2023 optimum moves 28 shares compared with the preceding optimum. The printed rows give the pledged day, previous assignment (None means unused) and new assignment, counting 1 January as zero. All the resulting matches occur within six days of each pledge. Across the whole chain, an unused 26 February share enters and one more arrival day slot is filled on 14 July.
 
-## 8 · Independently bound every incremental price
+## Appendix B · Independently bound every incremental price
 
 For each allowed date pair, check that gamma minus the supply and intake prices does not exceed the cost of the assignment. Summing yields a lower bound on the necessary permissions. The calculated assignment attains it. This check uses integers. The final certificate also verifies that earliest expiry first achieves the maximum with the stated permissions.
 """)
@@ -128,9 +152,9 @@ verifier=Path('certify.py').read_text()
 code(verifier[verifier.index("def prices"):verifier.index("if __name__")].replace("def verify(","def verify_prices(")+r"""
 witness = {str(d["year"]):verify_prices(d,consent[str(d["year"])]) for d in evidence[:3]}
 Path("permission-certificate.json").write_text(json.dumps(witness,separators=(",",":"))+"\n")""")
-markdown("""## 9 · Export the 2027 recommendation table and checks
+markdown("""## Appendix C · Export the 2027 recommendation table and checks
 
-The live calendar uses the last three complete years, 2023–25. Suggestions are refreshed offline. The browser requires no model API. The public prototype has no payment integration.
+The page's default calendar uses the last three complete years, 2023–25. The browser rebuilds the same table from daily counts with no model API, and a test checks that it reproduces this export exactly. Payments on the page are test-mode only. No real money moves.
 """)
 code("""payload = dict(days=forecast(), results=results, secondary=secondary, proof=evidence, anniversaries=observed, consent=consent, quarter=quarter, relay=relay)
 assert sum(d["slots"] for d in payload["days"]) == 2400

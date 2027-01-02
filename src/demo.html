@@ -4,20 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Birthday Relay · Give the date you met</title>
-<meta name="description" content="A prototype of a birthday gift for the next cat or dog through the shelter door. Test the permission rule on two cities’ records.">
+<meta name="description" content="A birthday gift for the next cat or dog through the shelter door. Pay in test mode, then see the shelter’s ledger, its safeguards and its payout.">
 <style>/* STYLES */</style>
 </head>
 <body class="bg-[#fffbf3] text-[#202822] font-sans antialiased selection:bg-[#F7CD5C] [&_button:not(:disabled)]:cursor-pointer [&_a]:underline-offset-4 focus-within:[&_:focus-visible]:outline-3 focus-within:[&_:focus-visible]:outline-offset-4 focus-within:[&_:focus-visible]:outline-[#18558f]">
 <header class="max-w-6xl mx-auto px-5 md:px-10 py-5 sm:py-6 flex flex-wrap items-center justify-between gap-3">
   <a href="#home" class="flex items-center gap-2 text-[19px] font-bold tracking-[-0.05em]"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 40 40" fill="#b44226"><ellipse cx="6" cy="16" rx="4.1" ry="6" transform="rotate(-22 6 16)"/><ellipse cx="15" cy="8" rx="4.2" ry="6.3" transform="rotate(-5 15 8)"/><ellipse cx="26" cy="8" rx="4.2" ry="6.3" transform="rotate(5 26 8)"/><ellipse cx="35" cy="16" rx="4" ry="6" transform="rotate(22 35 16)"/><path d="M7 29Q20 5 33 29C36 42 24 35 20 35S4 42 7 29Z"/></svg>Birthday Relay</a>
-  <div class="flex gap-4 items-center text-sm"><span class="hidden sm:block text-xs text-[#5e6158]">By Zeel Patel</span><a class="border border-[#c8c6b8] rounded-full px-3 py-2 font-semibold hover:bg-[#f3eddf]" href="#study">The evidence ↓</a></div>
+  <nav aria-label="Sections" class="flex gap-2 items-center text-sm"><span class="hidden md:block text-xs text-[#5e6158] mr-2">By Zeel Patel · test mode, no real money moves</span><a class="border border-[#c8c6b8] rounded-full px-3 py-2 font-semibold hover:bg-[#f3eddf]" href="#desk">Shelter desk ↓</a><a class="border border-[#c8c6b8] rounded-full px-3 py-2 font-semibold hover:bg-[#f3eddf]" href="#study">The evidence ↓</a></nav>
 </header>
 <main id="home">
-<section class="max-w-6xl mx-auto px-5 md:px-10 grid lg:grid-cols-[1.05fr_1fr] gap-6 lg:gap-14 pt-4 md:pt-7 pb-12 md:pb-18 items-center">
+<section class="max-w-6xl mx-auto px-5 md:px-10 grid lg:grid-cols-[1.05fr_1fr] gap-6 lg:gap-14 pt-4 md:pt-7 pb-12 md:pb-16 items-start">
   <div>
-    <p class="text-[11px] uppercase font-bold tracking-[0.18em] text-[#9c351d] mb-4">2027 shelter calendar &nbsp; / &nbsp; Demo</p>
     <h1 class="font-serif text-[clamp(2.8rem,6.2vw,5.1rem)] leading-[.98] tracking-[-.055em]">Give the date<br> <i>you met.</i></h1>
-    <p class="text-base sm:text-lg leading-snug max-w-[27rem] mt-4 mb-6 text-[#474e46]">Celebrate the day your pet came home. Pledge a share of first-day care for cats and dogs arriving at a shelter on that date.</p>
+    <p class="text-base sm:text-lg leading-snug max-w-[27rem] mt-4 mb-6 text-[#474e46]">Celebrate the day your pet came home. Pay for first-day care for the cats and dogs who arrive at a shelter on that date.</p>
     <div class="relative overflow-hidden bg-[#f6ce61] aspect-[1.93] rounded-2xl">
       <svg class="absolute inset-0 h-full w-full" aria-hidden="true" viewBox="0 0 500 260" fill="#202822">
       <path fill="#f9dd87" d="M223 260A156 156 0 1 1 500 235V260"/>
@@ -41,64 +40,158 @@
       <div class="absolute left-[6%] top-[14%] max-w-[36%]">
         <p class="uppercase font-bold tracking-[.15em] text-[10px] sm:text-xs">In honor of</p>
         <p id="dedication" class="font-serif italic tracking-[-.05em] text-[clamp(1.4rem,4.6vw,3.3rem)] leading-none mt-1 truncate">Pip</p>
-        <p id="stamp" class="text-sm sm:text-base font-bold mt-4">18 June</p>
+        <p id="stamp" class="text-sm sm:text-base font-bold mt-4"></p>
       </div>
     </div>
+    <div class="mt-4 rounded-2xl border border-[#e1dccf] bg-white p-4 sm:p-5">
+      <h2 class="text-sm font-bold">How a donor gets here</h2>
+      <p class="text-xs text-[#5f6259] mt-1">A sample of the reminder a shelter or adoption site could send to adopters who opted in. This is a mock-up. No message is sent and no partnership is implied.</p>
+      <div class="mt-3 rounded-lg bg-[#f5f4ed] p-3 text-sm leading-relaxed">
+        <p id="reminder-text"></p>
+        <a id="reminder-link" href="#home" class="inline-block mt-2 font-semibold underline">Open Milo’s gift link →</a>
+      </div>
+      <p class="text-xs text-[#5f6259] mt-2">The link is signed and pays for one gift. Use it, then open it again.</p>
+    </div>
   </div>
-  <div class="bg-white rounded-2xl border border-[#e1dccf] p-5 sm:p-7 md:p-8 shadow-[0_12px_35px_-16px_rgba(65,47,5,0.15)]">
+  <div id="panel" class="bg-white rounded-2xl border border-[#e1dccf] p-5 sm:p-7 md:p-8 shadow-[0_12px_35px_-16px_rgba(65,47,5,0.15)]">
     <form id="pledge">
-      <div class="flex items-center justify-between gap-3 mb-5"><h2 class="text-xl font-bold tracking-tight">Make a birthday pledge</h2><span class="bg-[#f4eee2] text-[#615442] text-xs px-2 py-1 rounded">Simulation</span></div>
+      <div class="flex items-center justify-between gap-3 mb-5"><h2 class="text-xl font-bold tracking-tight">Make a birthday gift</h2><span class="bg-[#f4eee2] text-[#615442] text-xs px-2 py-1 rounded">Test mode</span></div>
+      <p id="invited" class="text-sm bg-[#eef4ea] text-[#1f4a35] rounded-lg p-3 mb-4" hidden></p>
       <div class="grid grid-cols-1 sm:grid-cols-[1fr_1.25fr] gap-3">
         <label class="text-sm font-medium">Pet’s name
           <input type="text" autocomplete="off" maxlength="22" id="pet" value="Pip" placeholder="Optional" class="w-full text-base rounded-lg border border-[#b4b6ac] bg-[#fffefb] mt-1.5 p-3">
         </label>
         <label class="text-sm font-medium">Your date
-          <input required type="date" id="date" min="2027-01-01" max="2027-12-31" value="2027-06-18" class="w-full min-w-0 text-base rounded-lg border border-[#b4b6ac] bg-[#fffefb] mt-1.5 p-3">
+          <input required type="date" id="date" min="2027-01-01" max="2027-12-31" class="w-full min-w-0 text-base rounded-lg border border-[#b4b6ac] bg-[#fffefb] mt-1.5 p-3">
         </label>
       </div>
-      <div id="forecast" aria-live="polite" class="text-sm mt-4"></div>
+      <div class="absolute -left-[9999px]" aria-hidden="true"><label>Leave this empty <input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
+      <div id="forecast" aria-live="polite" class="text-sm mt-4 font-medium"></div>
+      <p id="source" class="text-xs text-[#5f6259] mt-1"></p>
       <div id="week" class="grid grid-cols-7 gap-1 mt-3" aria-label="Nearby dates and suggested shares"></div>
       <div class="flex justify-between items-center gap-3 py-4">
-        <div><p id="units" class="font-semibold text-base"></p><p class="text-xs text-[#5f6259]">RM 8 each · example rate</p></div>
-        <div class="flex items-center gap-2 rounded-lg border border-[#b4b6ac]"><button type="button" id="minus" class="w-11 h-11 hover:bg-[#f5f2ea] text-xl rounded-lg disabled:opacity-30" aria-label="Remove a share">−</button><output id="amount" class="min-w-4 text-center font-bold"></output><button id="plus" type="button" class="w-11 h-11 rounded-lg text-xl hover:bg-[#f5f2ea] disabled:opacity-30" aria-label="Add a share">+</button></div>
+        <div><p id="units" class="font-semibold text-base"></p><p id="rate" class="text-xs text-[#5f6259]"></p></div>
+        <div class="flex items-center gap-2 rounded-lg border border-[#b4b6ac]"><button type="button" id="minus" class="w-11 h-11 hover:bg-[#f5f2ea] text-xl rounded-lg disabled:opacity-30" aria-label="Remove a share">−</button><output id="amount" class="min-w-5 text-center font-bold"></output><button id="plus" type="button" class="w-11 h-11 rounded-lg text-xl hover:bg-[#f5f2ea] disabled:opacity-30" aria-label="Add a share">+</button></div>
       </div>
       <p class="text-sm mb-3 text-[#8e301b]" aria-live="polite" id="warning" hidden></p>
       <label class="flex items-start gap-3 p-3 rounded-lg bg-[#f5f4ed] cursor-pointer">
         <input type="checkbox" class="accent-[#1b543d] size-5 mt-0.5 shrink-0" id="extend">
         <span><span id="window" class="block font-semibold text-sm"></span><span id="permission" class="block text-sm mt-1 text-[#4c554d]"></span></span>
       </label>
+      <fieldset class="mt-4">
+        <legend class="text-sm font-semibold">If no animal arrives for a share</legend>
+        <label class="flex items-start gap-3 mt-2 text-sm cursor-pointer"><input type="radio" name="unused" id="care" value="care" checked class="accent-[#1b543d] size-4 mt-0.5 shrink-0"><span>Use it for the shelter’s general care</span></label>
+        <label class="flex items-start gap-3 mt-2 text-sm cursor-pointer"><input type="radio" name="unused" id="refund" value="refund" class="accent-[#1b543d] size-4 mt-0.5 shrink-0"><span>Send it back to me, less its part of the bank fee<span id="refund-note" class="block text-xs text-[#5f6259]"></span></span></label>
+      </fieldset>
+      <div id="refusal" role="alert" class="mt-4 text-sm text-[#8e301b] bg-[#fbeee9] rounded-lg p-3" hidden>
+        <p id="refusal-text"></p>
+        <button type="button" id="again" class="underline font-semibold mt-1" hidden>Give again anyway</button>
+        <button type="button" id="view" class="underline font-semibold mt-1" hidden>View that receipt</button>
+      </div>
       <button type="submit" class="mt-4 p-3.5 w-full font-semibold text-center text-white bg-[#194933] rounded-lg hover:bg-[#0e3523] disabled:opacity-50 transition-colors" id="submit"></button>
-      <p class="text-xs leading-relaxed text-[#565d54] mt-3">No money moves. Your inputs stay in this tab. Unmatched shares expire unused. Every arrival on a funded date gets equal credit.</p>
+      <p class="text-xs leading-relaxed text-[#565d54] mt-3">Test mode. No real money moves and nothing you type leaves this tab. Every arrival on a funded date gets equal credit.</p>
     </form>
+    <div id="checkout" hidden>
+      <div class="flex items-center justify-between gap-3"><h2 tabindex="-1" id="checkout-title" class="text-xl font-bold tracking-tight">Test checkout</h2><span class="bg-[#f4eee2] text-[#615442] text-xs px-2 py-1 rounded">No real money</span></div>
+      <p class="text-sm text-[#4d574c] mt-2">A stand-in for an online bank transfer (FPX). No bank is contacted. Approve or decline, then watch what the shelter’s ledger does with the answer.</p>
+      <dl class="mt-4 text-sm grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 border-y border-dashed border-[#c5c5b8] py-4">
+        <dt class="text-[#5f6259]">Pay to</dt><dd id="pay-to" class="text-right font-semibold"></dd>
+        <dt class="text-[#5f6259]">For</dt><dd id="pay-for" class="text-right break-words"></dd>
+        <dt class="text-[#5f6259]">Order</dt><dd id="pay-order" class="text-right tabular-nums"></dd>
+        <dt class="text-[#5f6259] self-center">Amount</dt><dd id="pay-amount" class="text-right text-lg font-bold tabular-nums"></dd>
+      </dl>
+      <p id="pay-note" class="text-sm text-[#8e301b] mt-3" aria-live="polite" hidden></p>
+      <button type="button" id="approve" class="mt-4 p-3.5 w-full font-semibold text-center text-white bg-[#194933] rounded-lg hover:bg-[#0e3523] transition-colors">Approve test payment</button>
+      <div class="flex gap-2 mt-2"><button type="button" id="decline" class="flex-1 p-3 rounded-lg border border-[#b4b6ac] font-semibold text-sm hover:bg-[#f5f2ea]">Decline it</button><button type="button" id="cancel" class="flex-1 p-3 underline text-sm">Go back</button></div>
+      <p class="text-xs leading-relaxed text-[#565d54] mt-3">The bank’s answer reaches the ledger as a signed message. A gift is marked paid only if the signature checks out. Here the bank is simulated in this tab; live, only the server holds the key.</p>
+    </div>
     <div id="ticket" hidden>
-      <p class="font-bold text-xs uppercase tracking-widest text-[#8f3322]">Sample receipt · No payment taken</p>
-      <h2 tabindex="-1" id="receipt" class="font-serif text-4xl tracking-[-.04em] mt-3"></h2>
+      <p class="font-bold text-xs uppercase tracking-widest text-[#8f3322]" id="receipt-kind"></p>
+      <h2 tabindex="-1" id="receipt" class="font-serif text-4xl tracking-[-.04em] mt-3 break-words"></h2>
       <p class="mt-3 font-semibold" id="limit"></p>
       <p id="terms" class="my-2 text-sm text-[#4d574c]"></p>
-      <div class="border-y border-dashed border-[#c5c5b8] my-5 py-4">
-        <h3 class="font-semibold">Try the shelter ledger</h3>
-        <label class="mt-3 flex justify-between gap-2 items-center text-sm">Arrivals on your date <input class="w-20 text-center border rounded p-2 text-base" type="number" id="intake" min="0" max="9999" value="1" step="1"></label>
-        <label id="laterLabel" class="mt-2 flex justify-between gap-2 items-center text-sm">Arrivals the next day <input class="w-20 text-center border rounded p-2 text-base" type="number" id="later" min="0" max="9999" value="5" step="1"></label>
-        <div id="settlement" class="mt-4 text-base font-bold text-[#184b33]" aria-live="polite"></div>
-        <p id="explain" class="text-sm mt-2"></p>
-        <p class="text-xs text-[#566052] mt-2">Example for your pledge alone, with no other arrivals or pledges. A live program would require verified shelter records.</p>
+      <div class="border-y border-dashed border-[#c5c5b8] my-5 py-4 text-sm space-y-2">
+        <p id="status" class="font-bold text-base text-[#184b33]" aria-live="polite"></p>
+        <p id="money"></p>
+        <p id="promise" class="text-[#4d574c]"></p>
       </div>
-      <div class="flex gap-2"><button class="py-3 px-4 rounded-lg bg-[#194933] text-white font-semibold" id="save">Save gift card ↓</button><button id="back" class="px-3 py-3 underline text-sm">Edit pledge</button></div>
+      <div class="flex flex-wrap gap-x-2 gap-y-1 items-center"><button type="button" class="py-3 px-4 rounded-lg bg-[#194933] text-white font-semibold" id="save">Save gift card ↓</button><a href="#desk" id="to-desk" class="px-3 py-3 underline text-sm font-semibold">See the shelter’s side ↓</a><button type="button" id="back" class="px-3 py-3 underline text-sm">New gift</button></div>
     </div>
+  </div>
+</section>
+<section id="desk" class="bg-[#f3eddf] border-y border-[#e1dccf]">
+  <div class="max-w-6xl mx-auto px-5 md:px-10 py-12 sm:py-16">
+    <h2 class="font-serif text-[clamp(2.4rem,5vw,4rem)] leading-tight tracking-[-.05em]">The shelter’s desk</h2>
+    <p class="max-w-[46rem] text-[#474e46] mt-2">What staff at a verified shelter see after a gift: who paid, which days need an arrival count, what is flagged for a check, and what is ready to pay out. All of it is test data kept in this tab.</p>
+    <div class="grid lg:grid-cols-[1.55fr_1fr] gap-5 mt-8 items-start">
+      <div class="space-y-5 min-w-0">
+        <div class="bg-white rounded-2xl border border-[#e1dccf] p-5 sm:p-6">
+          <h3 class="font-bold text-lg">Gifts</h3>
+          <p id="no-gifts" class="text-sm text-[#5f6259] mt-2">No gifts yet. Make one above, or open Milo’s gift link.</p>
+          <div class="overflow-x-auto"><table id="gift-table" class="w-full text-sm mt-3" hidden>
+            <thead><tr class="text-left text-xs text-[#5f6259]"><th class="font-medium pb-2 pr-3">Receipt</th><th class="font-medium pb-2 pr-3">For</th><th class="font-medium pb-2 pr-3">Dates</th><th class="font-medium pb-2 pr-3 text-right">Amount</th><th class="font-medium pb-2">Status</th></tr></thead>
+            <tbody id="gifts"></tbody>
+          </table></div>
+        </div>
+        <div class="bg-white rounded-2xl border border-[#e1dccf] p-5 sm:p-6">
+          <h3 class="font-bold text-lg">Arrivals to confirm</h3>
+          <p id="arrivals-note" class="text-sm text-[#5f6259] mt-2"></p>
+          <div id="arrivals" class="mt-2 max-w-xs"></div>
+          <div class="flex flex-wrap gap-2 mt-3"><button type="button" id="confirm" class="py-2.5 px-4 rounded-lg bg-[#194933] text-white font-semibold text-sm" hidden>Confirm these counts</button><button type="button" id="jump" class="py-2.5 px-4 rounded-lg border border-[#b4b6ac] font-semibold text-sm hover:bg-[#f5f2ea]" hidden></button></div>
+          <p id="arrivals-result" class="text-sm font-semibold text-[#184b33] mt-3" aria-live="polite"></p>
+        </div>
+        <div class="bg-white rounded-2xl border border-[#e1dccf] p-5 sm:p-6">
+          <h3 class="font-bold text-lg">Try to break it</h3>
+          <p class="text-sm text-[#5f6259] mt-2">Six kinds of abuse, run against a scratch copy of this ledger so your own gifts stay untouched. The same code is covered by the project’s tests.</p>
+          <button type="button" id="attack" class="mt-3 py-2.5 px-4 rounded-lg border border-[#b4b6ac] font-semibold text-sm hover:bg-[#f5f2ea]">Run the six abuse tests</button>
+          <ol id="attacks" class="mt-3 text-sm" aria-live="polite"></ol>
+        </div>
+        <div class="bg-white rounded-2xl border border-[#e1dccf] p-5 sm:p-6">
+          <h3 class="font-bold text-lg">Ledger activity</h3>
+          <p id="no-log" class="text-sm text-[#5f6259] mt-2">Nothing yet. Every order, callback and refusal is listed here.</p>
+          <ul id="log" class="mt-2 text-xs leading-relaxed break-words"></ul>
+        </div>
+      </div>
+      <div class="space-y-5 min-w-0">
+        <div class="bg-white rounded-2xl border border-[#e1dccf] p-5 sm:p-6">
+          <h3 class="font-bold text-lg">Payout</h3>
+          <p class="text-sm text-[#5f6259] mt-2">Ready to pay the shelter now</p>
+          <p id="payable" class="font-serif text-5xl tracking-[-.04em] mt-1 tabular-nums"></p>
+          <dl id="payout" class="mt-4 text-sm grid grid-cols-[1fr_auto] gap-x-4 gap-y-1.5"></dl>
+          <p id="payout-note" class="text-xs text-[#5f6259] mt-3 leading-relaxed"></p>
+        </div>
+        <div class="bg-white rounded-2xl border border-[#e1dccf] p-5 sm:p-6 space-y-4">
+          <h3 class="font-bold text-lg">Setup</h3>
+          <label class="flex gap-3 items-start text-sm cursor-pointer"><input type="checkbox" id="verified" class="accent-[#1b543d] size-5 mt-0.5 shrink-0"><span><span class="font-semibold block">Sample Shelter is a verified payee</span><span class="text-xs text-[#5f6259]">A made-up record. Untick it and new gifts pause.</span></span></label>
+          <label class="flex justify-between items-center gap-3 text-sm">Price of one share (RM)<input id="price" type="number" min="2" max="100" step="1" class="w-20 text-center border border-[#b4b6ac] rounded p-2 text-base"></label>
+          <label class="block text-sm">Bank fee on each gift
+            <select id="fees" class="w-full mt-1.5 text-sm rounded-lg border border-[#b4b6ac] bg-[#fffefb] p-2.5"><option value="130,50">Bank transfer from 1 Feb 2027 · 1.3% + RM 0.50</option><option value="170,50">Card from 1 Feb 2027 · 1.7% + RM 0.50</option><option value="300,100">Either, until 31 Jan 2027 · 3% + RM 1.00</option></select>
+          </label>
+          <div class="text-sm"><p>Today in this demo is <strong id="today"></strong>.</p><div class="flex gap-2 mt-2"><button type="button" id="next-day" class="py-2 px-3 rounded-lg border border-[#b4b6ac] font-semibold text-sm hover:bg-[#f5f2ea]">Next day</button><button type="button" id="next-week" class="py-2 px-3 rounded-lg border border-[#b4b6ac] font-semibold text-sm hover:bg-[#f5f2ea]">Skip a week</button></div></div>
+        </div>
+      </div>
+    </div>
+    <details id="own" class="mt-5 bg-white rounded-2xl border border-[#e1dccf] p-5 sm:p-6">
+      <summary class="cursor-pointer font-bold text-lg">Use your own shelter’s records</summary>
+      <p class="text-sm text-[#474e46] mt-3 max-w-3xl">Paste one line per day: a date, a comma, and the number of cats and dogs that arrived. One to three years is enough. The calendar in the gift form is rebuilt in this tab. Nothing is uploaded.</p>
+      <textarea id="records" rows="6" spellcheck="false" aria-label="Daily arrival counts" placeholder="2026-01-01,4&#10;2026-01-02,7" class="w-full mt-3 font-mono text-xs rounded-lg border border-[#b4b6ac] bg-[#fffefb] p-3"></textarea>
+      <div class="flex flex-wrap gap-2 mt-3"><button type="button" id="build-calendar" class="py-2.5 px-4 rounded-lg bg-[#194933] text-white font-semibold text-sm">Build my calendar</button><button type="button" id="sample-city" class="py-2.5 px-4 rounded-lg border border-[#b4b6ac] font-semibold text-sm hover:bg-[#f5f2ea]">Sample: a big city shelter</button><button type="button" id="sample-small" class="py-2.5 px-4 rounded-lg border border-[#b4b6ac] font-semibold text-sm hover:bg-[#f5f2ea]">Sample: a small rescue</button><button type="button" id="sample-sonoma" class="py-2.5 px-4 underline text-sm">Back to the Sonoma sample</button></div>
+      <p id="records-result" class="text-sm mt-3 max-w-3xl" aria-live="polite"></p>
+    </details>
+    <p class="mt-5 text-xs text-[#5f6259]"><button type="button" id="reset" class="underline font-semibold">Reset the test data</button> clears every gift and returns the demo clock to today.</p>
   </div>
 </section>
 <section id="study" class="bg-[#193f33] text-[#fffbf3]">
   <div class="max-w-6xl mx-auto px-5 md:px-10 py-12 sm:py-16">
-    <p class="text-xs uppercase tracking-[.2em] text-[#f8d575] font-semibold">A retrospective test &nbsp; / &nbsp; Simulated gifts</p>
-    <h2 class="font-serif text-[clamp(2.4rem,5vw,4rem)] leading-tight tracking-[-.05em] mt-3">What can six extra days do?</h2>
-    <p class="max-w-[46rem] text-[#dae8de] mt-2">Replay two public shelter archives. Hold the pledge count fixed. Compare changing the calendar with changing the permission donors give.</p>
+    <h2 class="font-serif text-[clamp(2.4rem,5vw,4rem)] leading-tight tracking-[-.05em]">What can six extra days do?</h2>
+    <p class="max-w-[46rem] text-[#dae8de] mt-2">Replay two public shelter archives with simulated gifts. Hold the number of shares fixed. Compare changing the calendar with changing the permission donors give.</p>
     <div class="flex gap-2 mt-6 flex-wrap">
       <label class="text-xs block">Replay
         <select id="test" class="text-base max-w-full block rounded-lg text-[#202822] bg-[#fffdf5] px-3 py-2 mt-1">
           <option value="main">Sonoma · fixed budget</option><option value="sonoma">Sonoma · rolling budget</option><option value="austin">Austin · rolling budget</option>
         </select>
       </label>
-      <label class="text-xs block" id="budgetLabel">Pledges per year
+      <label class="text-xs block" id="budgetLabel">Shares per year
         <select id="budget" class="text-base block rounded-lg text-[#202822] bg-[#fffdf5] px-3 py-2 mt-1"><option value="1800">1,800</option><option selected value="2400">2,400</option><option value="3000">3,000</option></select>
       </label>
       <label class="text-xs block">Year
@@ -110,71 +203,41 @@
       <div aria-live="polite"><p id="difference" class="font-serif text-[#ffdb72] tracking-[-.05em] text-6xl sm:text-7xl"></p><p id="finding" class="mt-2 text-lg"></p><p id="contrast" class="mt-4 text-[#e4f1e8] text-sm"></p></div>
     </div>
     <p id="sample" class="my-6 text-sm text-[#e4f1e8]"></p>
+    <details class="py-4 border-t border-white/25" id="misses">
+      <summary class="cursor-pointer font-semibold">Where the forecast helps, and where it loses</summary>
+      <div class="max-w-3xl text-sm text-[#e4f1e8] mt-3 space-y-3">
+        <p id="miss-text"></p>
+        <table class="w-full text-right tabular-nums text-xs sm:text-sm"><thead><tr><th class="text-left">Test year</th><th>Flat average</th><th>Month average</th><th>Weekday and season</th></tr></thead><tbody id="errors"></tbody></table>
+        <p>Average miss in arrivals per day at the Sonoma shelter. Each year is forecast from the three years before it. Lower is better.</p>
+      </div>
+    </details>
     <details class="py-4 border-t border-white/25">
       <summary class="cursor-pointer font-semibold">What if only a few adopters return?</summary>
       <div class="max-w-3xl text-sm text-[#e4f1e8] mt-3 space-y-3">
         <p>Use 1,685 actual Sonoma adoption anniversaries in the following calendar year, 2023–25. Assume each person who returns requests three shares. Run 100 simulations per return rate. The last column tests a hard limit at the weekday target with the same seven-day permission.</p>
         <table class="w-full text-right tabular-nums text-xs sm:text-sm"><thead><tr><th class="text-left">Return rate</th><th>Requested</th><th>One day</th><th>Week</th><th>Week<br>with cap</th></tr></thead><tbody id="anniversary"></tbody></table>
-        <p>A hard cap at the model target would have turned away viable gifts. That’s why the calendar makes suggestions and lets a donor choose up to nine shares, even on a quiet date. These numbers test possible behavior. We have no measured return rate.</p>
+        <p>A hard cap at the model target would have turned away viable gifts. That is why the calendar only suggests a number. These figures test possible behavior. We have no measured return rate.</p>
       </div>
     </details>
-    <details class="py-4 border-t border-white/25">
-      <summary class="cursor-pointer font-semibold">Can anyone match more with the same permissions?</summary>
-      <p id="cert" class="text-sm text-[#e4f1e8] mt-3 max-w-3xl"></p>
-      <button id="download" class="underline underline-offset-4 mt-3 font-semibold text-sm">Save proof for Sonoma, 2,400 annual pledges ↓</button>
-    </details>
-    <details class="py-4 border-t border-white/25" id="limits">
-      <summary class="cursor-pointer font-semibold">How many shares really have to move?</summary>
-      <div id="cost-test" class="my-5 p-5 sm:p-7 rounded-xl bg-[#fffaf1] text-[#213b2d] grid md:grid-cols-2 gap-6 items-start">
-        <div>
-          <p class="text-xs font-bold uppercase tracking-widest text-[#8a3915]">Perfect hindsight · Sonoma 2023–25</p>
-          <h3 class="font-serif text-3xl leading-tight mt-2">The last match takes 27 more permissions.</h3>
-          <p class="text-sm mt-3 leading-relaxed">Imagine you could see every future arrival. How many of the 7,200 shares could you place if only some may move to a later date?</p>
-          <label for="permits" class="mt-5 text-sm font-bold flex justify-between gap-3">Shares allowed to move <output for="permits" id="extension-count" class="tabular-nums"></output></label>
-          <input class="w-full h-8 accent-[#195139] cursor-pointer" type="range" min="0" max="2748" step="1" id="permits" value="1543">
-          <div class="flex gap-2 flex-wrap text-sm">
-            <button id="keep-date" class="bg-[#ece9dd] rounded px-3 py-2">Keep same-day total</button>
-            <button id="one-short" class="bg-[#ece9dd] rounded px-3 py-2">One match short</button>
-            <button id="every-match" class="bg-[#195139] text-white rounded px-3 py-2">Reach the limit</button>
-          </div>
-        </div>
-        <div aria-live="polite" class="text-sm leading-relaxed">
-          <p>Best possible matches</p>
-          <p class="font-serif text-5xl mt-1 tabular-nums" id="best"></p>
-          <div aria-hidden="true" class="mt-4 flex rounded-full h-3 bg-[#e8e6da] overflow-hidden"><div class="bg-[#1c5d47]" id="early-bar"></div><div class="bg-[#bf4d23]" id="late-bar"></div></div>
-          <div class="mt-3 flex flex-wrap gap-x-5 gap-y-1"><strong id="early" class="text-[#1c5d47]"></strong><strong class="text-[#923814]" id="deferred"></strong></div>
-          <p id="frontier-cost" class="mt-4 font-medium"></p>
-          <p class="mt-3 text-[#536052]">The shelter can use a flexible share on a later date even if an animal arrives today. One change can set off a chain of moves. No share moves more than six days.</p>
-        </div>
+    <details class="py-4 border-t border-white/25" id="costs">
+      <summary class="cursor-pointer font-semibold">What it costs to run</summary>
+      <div class="max-w-3xl text-sm text-[#e4f1e8] mt-3 space-y-3">
+        <p>One month, 1,000 adopters invited by email. The prices are published ones. How many give, how much, and how many ask for money back are assumptions, shown as three cases.</p>
+        <div class="overflow-x-auto"><table class="w-full text-right tabular-nums text-xs sm:text-sm"><thead><tr><th class="text-left">Per 1,000 invited</th><th>Low</th><th>Middle</th><th>High</th></tr></thead><tbody id="cost-rows"></tbody></table></div>
+        <p>Bank fees are Stripe Malaysia’s standard rates from 1 February 2027: 1.3% + RM 0.50 by bank transfer, 1.7% + RM 0.50 by card (the Low case). Until then the fee is 3% + RM 1.00. Email is Amazon SES at US$0.10 per 1,000. The page is static and the forecast is a table, so there is no model to pay for at run time. The ledger fits Cloudflare’s free tier of 100,000 requests a day; the Low case still pays for the US$5 plan. US$1 = RM 4.18. Staff time is not priced. With no gifts at all, a month costs RM 0.42 to RM 21.32.</p>
+        <p>Every adopter has one anniversary a year, so 1,000 invitations a month needs 12,000 past adopters. In the middle case, one year of homes found at a shelter of SPCA Selangor’s size (187 in 2024) would bring about RM 83 a year. All 89,000 adoptions the contest brief counts for PetFinder.my would bring about RM 39,600. This suits a platform that holds many adopters, not one small shelter.</p>
       </div>
-      <section id="chain" class="my-6 border border-[#c4decf]/40 rounded-xl p-5 sm:p-7">
-        <p class="text-xs tracking-widest uppercase text-[#f7d170] font-bold">One possible assignment · Sonoma 2023</p>
-        <h3 class="mt-2 font-serif text-3xl">From February to July, six days at a time</h3>
-        <p class="mt-3 text-sm max-w-3xl leading-6">Compare the two best schedules one match apart. The first has an unused share on 26 February. The second fits one more on 14 July, 138 days later. Follow 28 individual shares to see how.</p>
-        <div role="group" aria-label="Select one of 28 changes" id="route" class="grid grid-cols-7 md:grid-cols-14 gap-1.5 my-5"></div>
-        <div class="flex flex-wrap justify-between gap-4 items-center">
-          <div role="status"><strong id="leg" class="text-[#ffdc88]"></strong><p id="switch" class="mt-2 text-sm max-w-xl leading-6"></p></div>
-          <div class="flex gap-3">
-            <button type="button" class="rounded px-4 py-3 bg-white/15 text-white disabled:opacity-45" id="prev-move">Back</button>
-            <button type="button" class="rounded px-4 py-3 bg-[#f7d170] text-[#203c2e] disabled:opacity-45" id="next-move">Next share →</button>
-          </div>
-        </div>
-        <p class="text-xs text-[#dbeadf] mt-5 leading-5">One share already had permission to move, so 27 additional permissions suffice. This is a comparison of hypothetical schedules. A settled gift can never be reassigned.</p>
-      </section>
-      <p id="quarter-check" class="text-sm leading-relaxed max-w-3xl"></p>
-      <p class="mt-3 text-sm leading-relaxed max-w-3xl text-[#dbeadf]">The units are individual shares. One household may hold several. Each year stays separate. The slider assigns permission optimally across dates and years after seeing admissions. The forecast uses earlier years. Neither model predicts who will consent.</p>
-      <button id="save-cost" class="mt-4 underline underline-offset-4 text-sm font-semibold">Save cost curves and forecast tests ↓</button>
     </details>
     <details class="py-4 border-y border-white/25">
       <summary class="cursor-pointer font-semibold">Assumptions, data and limits</summary>
       <div class="text-[#e4f1e8] max-w-3xl mt-3 text-sm leading-relaxed space-y-3">
         <p>One share funds at most one intake equivalent. Credit is pooled across every cat and dog on that arrival day. The next share to expire is used first. Permission ends at the donor’s last date or the end of the campaign, whichever comes first. Full pooling ignores date restrictions within each year.</p>
-        <p>Each forecast looks back three complete years. It combines the same weekday in the same and neighboring months with a quarter weight on the overall distribution. Each additional target share goes to the date with the highest estimated chance of using it. The 2027 calendar uses 2023–25. The fixed budget reflects known annual totals. Rolling budgets use only the mean of the previous three years.</p>
-        <p>Every slot is assumed pledged. A seven-day window assumes universal consent. Real sign-ups and receipts may be far lower. These results describe how pledges could be allocated, with no evidence of increased donations, welfare improvements or transfer to another shelter. Direct unrestricted giving avoids date constraints altogether.</p>
+        <p>Each forecast looks back three complete years. It combines the same weekday in the same and neighboring months with a quarter weight on the overall distribution. Each additional suggested share goes to the date with the highest estimated chance of using it. The 2027 calendar uses 2023–25. The fixed budget reflects known annual totals. Rolling budgets use only the mean of the previous three years.</p>
+        <p>The replay assumes every slot is taken and, for seven days, that every donor agrees. Real sign-ups may be far lower. These results describe how gifts could be matched. They are no evidence of increased donations or better outcomes for animals, and neither archive is Malaysian. A plain donate button avoids date rules altogether, which is why unmatched shares here go to general care unless the donor asks for them back.</p>
         <p>Sources include <a class="underline" href="https://data.sonomacounty.ca.gov/d/924a-vesw">Sonoma County Department of Health Services</a> (admissions) and <a class="underline" href="https://data.austintexas.gov/d/wter-evkm">City of Austin</a> (distinct animal IDs per date), aggregated 26 December 2026. Missing dates count as zero recorded arrivals. The two jurisdictions use different intake rules.</p>
       </div>
     </details>
-    <footer class="mt-7 text-xs text-[#dbeadf] flex justify-between gap-2"><span>Birthday Relay · Zeel Patel</span><a href="#home" class="underline">Try a pledge ↑</a></footer>
+    <footer class="mt-7 text-xs text-[#dbeadf] flex justify-between gap-2"><span>Birthday Relay · Zeel Patel</span><a href="#home" class="underline">Make a gift ↑</a></footer>
   </div>
 </section>
 </main>
